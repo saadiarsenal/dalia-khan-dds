@@ -19,7 +19,13 @@
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   CONTACT_EMAIL: {
-    send(message: { from: string; to: string; subject: string; text: string }): Promise<unknown>;
+    send(message: {
+      from: string;
+      to: string;
+      replyTo?: string;
+      subject: string;
+      text: string;
+    }): Promise<unknown>;
   };
   /** Turnstile secret key (wrangler secret put TURNSTILE_SECRET_KEY). */
   TURNSTILE_SECRET_KEY: string;
@@ -114,6 +120,10 @@ async function handleContact(request: Request, env: Env, url: URL): Promise<Resp
     await env.CONTACT_EMAIL.send({
       from: env.CONTACT_FROM,
       to: env.CONTACT_TO,
+      // Lets the office answer with the Reply button. Safe as a header value:
+      // validateSubmission has already checked the format and removed control
+      // characters, so it cannot carry a line break.
+      replyTo: data.email,
       subject: `Website message from ${data.firstName} ${data.lastName}`,
       text: [
         `Name: ${data.firstName} ${data.lastName}`,
@@ -122,7 +132,7 @@ async function handleContact(request: Request, env: Env, url: URL): Promise<Resp
         '',
         data.message,
         '',
-        '-- Sent from the contact form on the website. Reply to the email address above.',
+        '-- Sent from the contact form on the website. Replying to this email goes to the address above.',
       ].join('\n'),
     });
   } catch (err) {
