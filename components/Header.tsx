@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { photos } from '@/lib/data';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,7 +12,8 @@ export default function Header() {
     { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
     { href: '/education', label: 'Education' },
-    { href: '/gallery', label: 'Gallery' },
+    // Gallery stays out of the menu until Dr. Khan's photos are added.
+    ...(photos.gallery.length > 0 ? [{ href: '/gallery', label: 'Gallery' }] : []),
     { href: '/testimonials', label: 'Testimonials' },
     { href: '/contact', label: 'Contact' },
   ];
@@ -42,6 +44,7 @@ export default function Header() {
             className="md:hidden text-gray-700 focus:outline-none"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
           >
             <svg
               className="w-6 h-6"

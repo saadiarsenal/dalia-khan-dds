@@ -1,4 +1,4 @@
-import { aboutContent, benefits } from '@/lib/data';
+import { aboutContent, benefits, photos } from '@/lib/data';
 
 export default function About() {
   return (
@@ -15,7 +15,7 @@ export default function About() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div className={`grid grid-cols-1 gap-12 mb-16 ${photos.headshot ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'}`}>
           <div>
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
               {aboutContent.description}
@@ -30,20 +30,24 @@ export default function About() {
                 <p className="text-gray-600">{aboutContent.role}</p>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Specialties</h3>
+                <h3 className="font-semibold text-gray-900 mb-2">Areas of Interest</h3>
                 <ul className="list-disc list-inside text-gray-600 space-y-1">
-                  {aboutContent.specialties.map((specialty, index) => (
-                    <li key={index}>{specialty}</li>
+                  {aboutContent.areasOfInterest.map((area, index) => (
+                    <li key={index}>{area}</li>
                   ))}
                 </ul>
               </div>
             </div>
           </div>
-          <div className="relative">
-            <div className="bg-gray-200 rounded-lg aspect-square flex items-center justify-center">
-              <span className="text-gray-400 text-lg">Professional Photo</span>
+          {photos.headshot && (
+            <div className="relative">
+              <img
+                src={photos.headshot.src}
+                alt={photos.headshot.alt}
+                className="rounded-lg aspect-square w-full object-cover shadow-md"
+              />
             </div>
-          </div>
+          )}
         </div>
 
         {/* Benefits Section */}

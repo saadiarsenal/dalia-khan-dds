@@ -11,7 +11,7 @@ export default function Services() {
             Our Services
           </h1>
           <p className="text-2xl text-gray-600">
-            Discover Our Dental Services
+            Services provided by Dalia Khan, DDS, General Dentist
           </p>
         </div>
 

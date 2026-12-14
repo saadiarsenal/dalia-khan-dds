@@ -1,7 +1,16 @@
 name = "dalia-khan-dds"
-compatibility_date = "2024-01-01"
+compatibility_date = "2025-11-01"
 
-# Static assets configuration - deploy only the out directory
+# The Worker only runs for paths with no matching static file
+# (today that is just POST /api/contact). Everything else is served from ./out.
+main = "worker/index.ts"
+
 [assets]
 directory = "./out"
+binding = "ASSETS"
 
+# Sends contact form messages through Cloudflare Email Routing.
+# The recipient (CONTACT_TO) and sender (CONTACT_FROM) are secrets, so no
+# address is published in this public repository. See README.
+[[send_email]]
+name = "CONTACT_EMAIL"

@@ -88,8 +88,11 @@ export const aboutContent = {
   subtitle: "Passionate about Dental Excellence",
   description: "At Dalia Khan, DDS, we are dedicated to delivering exceptional dental care services tailored to enhance your oral health and smile. Our experienced team provides compassionate and reliable care to ensure your comfort and confidence, prioritizing patient well-being and offering personalized treatment plans to meet individual needs.",
   location: "Bayonne, New Jersey",
-  role: "Associate Dentist",
-  specialties: ["Advanced Dental Procedures", "Orthodontics"],
+  role: "Associate General Dentist",
+  // New Jersey rules (N.J.A.C. 13:30-6.2) bar a general dentist without a
+  // specialty permit from saying "specialist" or "specializing", so these are
+  // listed as areas of interest, not specialties.
+  areasOfInterest: ["Advanced Dental Procedures", "Orthodontics"],
 };
 
 export const benefits = [
@@ -110,14 +113,22 @@ export const benefits = [
   },
 ];
 
+// Phone, email, street address and hours are intentionally not published yet.
+// The contact form is the only way to get in touch for now.
 export const contactInfo = {
-  phone: "123-456-7890",
-  email: "info@daliakhandds.com",
-  address: "500 Terry Francine St. San Francisco, CA 94158",
-  officeHours: [
-    "Monday - Friday: 9:00 AM - 6:00 PM",
-    "Saturday: 9:00 AM - 2:00 PM",
-    "Sunday: Closed",
-  ],
+  location: "Bayonne, New Jersey",
 };
 
+export interface Photo {
+  src: string;
+  alt: string;
+  category?: string;
+}
+
+// Dr. Khan's own photos. Put the files in public/images/ and list them here,
+// for example { src: "/images/headshot.jpg", alt: "Dr. Dalia Khan" }.
+// While these are empty, the site hides the photo slots and the Gallery page.
+export const photos: { headshot: Photo | null; gallery: Photo[] } = {
+  headshot: null,
+  gallery: [],
+};

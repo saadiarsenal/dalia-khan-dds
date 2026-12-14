@@ -1,21 +1,22 @@
 import Link from 'next/link';
+import { photos } from '@/lib/data';
 
 export default function Hero() {
   return (
     <section className="bg-gradient-to-br from-blue-50 to-white py-20 px-4">
       <div className="container mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className={`grid grid-cols-1 gap-12 items-center ${photos.headshot ? 'md:grid-cols-2' : 'max-w-3xl'}`}>
           <div>
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
               Dalia Khan, DDS
             </h1>
             <p className="text-xl text-gray-700 mb-4">
-              Professional Dental Care in Bayonne, New Jersey
+              General Dentist · Bayonne, New Jersey
             </p>
             <p className="text-gray-600 mb-8 leading-relaxed">
               Welcome to the professional portfolio website for Dalia Khan, a graduate of NYU Dental School. 
-              Working as an associate dentist in Bayonne, New Jersey, Dalia Khan offers world-class patient 
-              care and specializes in advanced dental procedures, with a particular interest in Orthodontics. 
+              Working as an associate general dentist in Bayonne, New Jersey, Dalia Khan offers world-class 
+              patient care, with a special interest in advanced dental procedures and orthodontics. 
               With a focus on advanced technology and a welcoming environment, Dalia Khan provides a unique 
               and personalized experience for every patient.
             </p>
@@ -26,11 +27,15 @@ export default function Hero() {
               Contact Dalia Khan
             </Link>
           </div>
-          <div className="relative">
-            <div className="bg-gray-200 rounded-lg aspect-square flex items-center justify-center">
-              <span className="text-gray-400 text-lg">Professional Photo</span>
+          {photos.headshot && (
+            <div className="relative">
+              <img
+                src={photos.headshot.src}
+                alt={photos.headshot.alt}
+                className="rounded-lg aspect-square w-full object-cover shadow-lg"
+              />
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
