@@ -62,6 +62,18 @@ No email address is stored in this repository (it is public). Setup, once:
 
 For local testing, Cloudflare's [Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) always pass: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`. Run `npm run build` and then `npx wrangler dev` so `/api/contact` is available (`npm run dev` serves pages only).
 
+## Tests
+
+```bash
+npm test            # Worker unit tests (Vitest), well under a second
+npm run test:e2e    # contact form end to end in Chromium, desktop and mobile (Playwright)
+npm run test:all    # both
+```
+
+The end-to-end tests start `next dev` themselves on port 3100. The page runs for real in the browser, and its requests to `/api/contact` are handed to the real Worker in `worker/index.ts`, so the origin check, honeypot, Turnstile check and validation all run as in production. Only the outside services are faked: the Turnstile widget, Cloudflare's token check and the email binding, which records messages instead of sending them (see `e2e/fixtures.ts`). Nothing is emailed and no internet access is needed.
+
+The first time on a new machine, install the browser with `npx playwright install chromium`.
+
 ## Adding Dr. Khan's photos
 
 Put the image files in `public/images/` and list them in `photos` in `lib/data.ts`. The headshot appears on the home and About pages. Gallery photos switch on the Gallery page and its menu link. Until then those spots are hidden.
