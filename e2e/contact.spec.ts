@@ -1,4 +1,4 @@
-import { test, expect, errorMessage, fillForm, sendButton, visitor } from './fixtures';
+import { test, expect, errorMessage, fillForm, sendButton, turnstileWidget, visitor } from './fixtures';
 
 test.beforeEach(async ({ page, backend: _backend }) => {
   await page.goto('/contact/');
@@ -72,8 +72,13 @@ test.describe('sending a message', () => {
       await expect(page.getByLabel(label)).toHaveValue('');
     }
 
-    // Turnstile tokens are single use; the widget was reset for a fresh one.
-    expect(await page.evaluate(() => (window as any).__turnstile.resets)).toBe(1);
+    // The visitor sees a Turnstile widget again, and once it has verified
+    // them the send button turns on. Exactly one widget: the old one, which
+    // left with the first form, was removed rather than left behind.
+    await expect(turnstileWidget(page)).toHaveCount(1);
+    await expect(turnstileWidget(page)).toBeVisible();
+    await expect(sendButton(page)).toBeEnabled();
+    expect(await page.evaluate(() => (window as any).__turnstile.removes)).toBe(1);
 
     await fillForm(page, { firstName: 'Omar', lastName: 'Ali', email: 'omar@example.com' });
     await sendButton(page).click();
@@ -81,11 +86,23 @@ test.describe('sending a message', () => {
     expect(backend.sent.map((e) => e.replyTo)).toEqual([visitor.email, 'omar@example.com']);
   });
 
-  test('"Back to home" goes to the home page', async ({ page }) => {
+  test('"Back to home" opens the landing page at the top', async ({ page }) => {
     await fillForm(page);
     await sendButton(page).click();
+    await expect(page.getByRole('status')).toBeVisible();
+
     await page.getByRole('link', { name: 'Back to home' }).click();
     await expect(page).toHaveURL(/\/$/);
+    // The landing page's hero heading is in view, not a spot halfway down
+    // carried over from where the thank-you screen had scrolled to.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dalia Khan, DDS');
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test('the Turnstile widget is shown to the visitor before sending', async ({ page }) => {
+    await expect(turnstileWidget(page)).toBeVisible();
+    await expect(turnstileWidget(page)).toHaveCount(1);
   });
 
   test('works without a phone number', async ({ page, backend }) => {
