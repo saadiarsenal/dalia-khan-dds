@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import Script from 'next/script';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Public Turnstile site key, set at build time (see README). Without it the
 // form stays disabled rather than accepting unprotected submissions.
@@ -41,6 +42,9 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  // Kept separately because the form is cleared on success.
+  const [sentTo, setSentTo] = useState({ firstName: '', email: '' });
+  const successHeading = useRef<HTMLHeadingElement>(null);
 
   const widgetContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
@@ -75,9 +79,9 @@ export default function ContactForm() {
       const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
       if (response.ok && result.ok) {
+        setSentTo({ firstName: formData.firstName, email: formData.email });
         setSubmitStatus('success');
         setFormData(emptyForm);
-        setTimeout(() => setSubmitStatus('idle'), 8000);
       } else {
         setSubmitStatus('error');
         setErrorMessage(result.error ?? 'There was an error sending your message. Please try again.');
@@ -93,10 +97,69 @@ export default function ContactForm() {
     }
   };
 
+  // Move focus to the confirmation so screen reader users hear it.
+  useEffect(() => {
+    if (submitStatus === 'success') successHeading.current?.focus();
+  }, [submitStatus]);
+
   if (!TURNSTILE_SITE_KEY) {
     return (
       <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded-lg">
         The contact form is not available yet. Please check back soon.
+      </div>
+    );
+  }
+
+  if (submitStatus === 'success') {
+    return (
+      <div
+        role="status"
+        className="splash-card relative overflow-hidden rounded-2xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-emerald-50 px-6 py-12 text-center shadow-lg sm:px-10"
+      >
+        <div aria-hidden="true" className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-primary-100/60 blur-2xl" />
+        <div aria-hidden="true" className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-emerald-100/70 blur-2xl" />
+
+        <div className="relative">
+          <div className="splash-ring mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100">
+            <svg viewBox="0 0 52 52" className="h-14 w-14" fill="none" stroke="#059669" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle className="splash-circle" cx="26" cy="26" r="23" />
+              <path className="splash-tick" d="M15 27l8 8 14-16" />
+            </svg>
+          </div>
+
+          <h3 ref={successHeading} tabIndex={-1} className="splash-fade text-3xl font-bold text-gray-900 outline-none" style={{ animationDelay: '0.5s' }}>
+            Thank you{sentTo.firstName ? `, ${sentTo.firstName}` : ''}!
+          </h3>
+          <p className="splash-fade mt-3 text-lg text-gray-600" style={{ animationDelay: '0.65s' }}>
+            Your message is on its way to Dr. Khan&apos;s office.
+          </p>
+
+          <ol className="splash-fade mx-auto mt-8 max-w-sm space-y-3 text-left text-gray-700" style={{ animationDelay: '0.8s' }}>
+            {[
+              'The office reads your message.',
+              <>We reply by email to <span className="font-medium text-gray-900 [overflow-wrap:anywhere]">{sentTo.email}</span>.</>,
+              'We help you find a time that works.',
+            ].map((step, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">{i + 1}</span>
+                <span className="min-w-0">{step}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="splash-fade mt-10 flex flex-col justify-center gap-3 sm:flex-row" style={{ animationDelay: '0.95s' }}>
+            <Link href="/" className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
+              Back to home
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSubmitStatus('idle')}
+              className="rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+            >
+              Send another message
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -212,12 +275,6 @@ export default function ContactForm() {
       </div>
 
       <div ref={widgetContainer} />
-
-      {submitStatus === 'success' && (
-        <div role="status" className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
-          Thank you for your message! We&apos;ll get back to you soon.
-        </div>
-      )}
 
       {submitStatus === 'error' && (
         <div role="alert" className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
