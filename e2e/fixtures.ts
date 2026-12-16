@@ -38,20 +38,42 @@ interface ContactBackend {
 type TurnstileToken = string;
 
 const TURNSTILE_STUB = `
-  window.__turnstile = { renders: 0, resets: 0, options: null };
+  // Behaves like the real widget where it matters: it draws into its
+  // container, removed widgets are gone for good, and a widget only issues
+  // a token while it is actually on the page.
+  window.__turnstile = { renders: 0, resets: 0, removes: 0, widgets: {}, options: null };
+  let nextId = 1;
+  function issueToken(id) {
+    setTimeout(() => {
+      const w = window.__turnstile.widgets[id];
+      if (w && w.container.isConnected) w.options.callback(window.__turnstileToken);
+    }, 50);
+  }
   window.turnstile = {
     render(container, options) {
+      const id = 'widget-' + nextId++;
+      const box = document.createElement('div');
+      box.setAttribute('data-testid', 'turnstile-widget');
+      box.textContent = 'Turnstile (test)';
+      container.appendChild(box);
+      window.__turnstile.widgets[id] = { container, options, box };
       window.__turnstile.renders++;
       window.__turnstile.options = options;
-      setTimeout(() => options.callback(window.__turnstileToken), 50);
-      return 'widget-1';
+      issueToken(id);
+      return id;
     },
-    reset() {
+    reset(id) {
+      if (!window.__turnstile.widgets[id]) throw new Error('reset() on unknown widget ' + id);
       window.__turnstile.resets++;
-      const options = window.__turnstile.options;
-      setTimeout(() => options.callback(window.__turnstileToken), 50);
+      issueToken(id);
     },
-    remove() {},
+    remove(id) {
+      const w = window.__turnstile.widgets[id];
+      if (!w) return;
+      w.box.remove();
+      delete window.__turnstile.widgets[id];
+      window.__turnstile.removes++;
+    },
   };
 `;
 
@@ -165,6 +187,11 @@ export function sendButton(page: Page) {
 }
 
 /** The form's error message. Scoped to <main>: Next.js adds its own hidden role="alert" route announcer. */
+/** The Turnstile widget as drawn on the page (by the stub above). */
+export function turnstileWidget(page: Page) {
+  return page.getByTestId('turnstile-widget');
+}
+
 export function errorMessage(page: Page) {
   return page.locator('main').getByRole('alert');
 }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Script from 'next/script';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Public Turnstile site key, set at build time (see README). Without it the
 // form stays disabled rather than accepting unprotected submissions.
@@ -52,15 +52,30 @@ export default function ContactForm() {
   const widgetContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
 
-  const renderTurnstile = useCallback(() => {
-    if (!window.turnstile || !widgetContainer.current || widgetId.current) return;
-    widgetId.current = window.turnstile.render(widgetContainer.current, {
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const formVisible = submitStatus !== 'success';
+
+  // The widget lives inside the form, and the form is swapped out for the
+  // thank-you screen after a send. So draw a widget every time the form is
+  // on screen, and remove it when the form goes, or "Send another message"
+  // would bring back a form with no widget and a send button that never
+  // turns on.
+  useEffect(() => {
+    const container = widgetContainer.current;
+    if (!formVisible || !turnstileReady || !window.turnstile || !container) return;
+    const id = window.turnstile.render(container, {
       sitekey: TURNSTILE_SITE_KEY,
       callback: (token) => setTurnstileToken(token),
       'expired-callback': () => setTurnstileToken(''),
       'error-callback': () => setTurnstileToken(''),
     });
-  }, []);
+    widgetId.current = id;
+    return () => {
+      window.turnstile?.remove(id);
+      widgetId.current = null;
+      setTurnstileToken('');
+    };
+  }, [formVisible, turnstileReady]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -72,6 +87,7 @@ export default function ContactForm() {
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setErrorMessage('');
+    let sent = false;
 
     try {
       const response = await fetch('/api/contact', {
@@ -83,6 +99,7 @@ export default function ContactForm() {
 
       if (response.ok && result.ok) {
         setSentTo({ firstName: formData.firstName, email: formData.email });
+        sent = true;
         setSubmitStatus('success');
         setFormData(emptyForm);
       } else {
@@ -94,9 +111,10 @@ export default function ContactForm() {
       setErrorMessage('There was an error sending your message. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
-      // Each Turnstile token works once, so get a fresh one for the next send.
+      // Each Turnstile token works once, so get a fresh one for the next try.
+      // (After a successful send the widget is removed with the form instead.)
       setTurnstileToken('');
-      if (widgetId.current) window.turnstile?.reset(widgetId.current);
+      if (!sent && widgetId.current) window.turnstile?.reset(widgetId.current);
     }
   };
 
@@ -172,7 +190,13 @@ export default function ContactForm() {
           </ol>
 
           <div className="splash-fade mt-10 flex flex-col justify-center gap-3 sm:flex-row" style={{ animationDelay: '0.95s' }}>
-            <Link href="/" className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
+            <Link
+              href="/"
+              // Stop any scroll still in flight from the splash coming into view,
+              // so the landing page always opens at its top.
+              onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+              className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
+            >
               Back to home
             </Link>
             <button
@@ -196,7 +220,7 @@ export default function ContactForm() {
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
-        onReady={renderTurnstile}
+        onReady={() => setTurnstileReady(true)}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
