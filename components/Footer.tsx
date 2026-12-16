@@ -53,17 +53,12 @@ export default function Footer() {
           <div>
             <h3 className="text-xl font-bold mb-4">Contact Us</h3>
             <div className="space-y-2 text-gray-300">
+              <p>{contactInfo.location}</p>
               <p>
-                <a href={`tel:${contactInfo.phone}`} className="hover:text-white transition-colors">
-                  {contactInfo.phone}
-                </a>
+                <Link href="/contact" className="hover:text-white transition-colors underline">
+                  Send a message
+                </Link>
               </p>
-              <p>
-                <a href={`mailto:${contactInfo.email}`} className="hover:text-white transition-colors">
-                  {contactInfo.email}
-                </a>
-              </p>
-              <p className="text-sm">{contactInfo.address}</p>
             </div>
           </div>
         </div>

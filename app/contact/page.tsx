@@ -24,53 +24,16 @@ export default function Contact() {
             <ContactForm />
           </div>
 
-          {/* Contact Information */}
+          {/* Location */}
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">
-              Contact Information
+              Location
             </h2>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Phone</h3>
-                <a
-                  href={`tel:${contactInfo.phone}`}
-                  className="text-blue-600 hover:text-blue-700 transition-colors"
-                >
-                  {contactInfo.phone}
-                </a>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Email</h3>
-                <a
-                  href={`mailto:${contactInfo.email}`}
-                  className="text-blue-600 hover:text-blue-700 transition-colors"
-                >
-                  {contactInfo.email}
-                </a>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Address</h3>
-                <p className="text-gray-700">{contactInfo.address}</p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Office Hours</h3>
-                <ul className="space-y-1 text-gray-700">
-                  {contactInfo.officeHours.map((hours, index) => (
-                    <li key={index}>{hours}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Map placeholder */}
-            <div className="mt-8">
-              <div className="bg-gray-200 rounded-lg aspect-video flex items-center justify-center">
-                <span className="text-gray-400">Map Integration</span>
-              </div>
-            </div>
+            <p className="text-gray-700 text-lg mb-6">{contactInfo.location}</p>
+            <p className="text-gray-700 leading-relaxed">
+              The quickest way to reach Dr. Khan&apos;s office is the form on this page.
+              Your message goes straight to the office and you&apos;ll get a reply by email.
+            </p>
           </div>
         </div>
       </div>

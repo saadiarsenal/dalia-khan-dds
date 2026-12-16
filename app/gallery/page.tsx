@@ -1,14 +1,6 @@
 import GalleryGrid from '@/components/GalleryGrid';
+import { photos } from '@/lib/data';
 
-// Placeholder gallery images - replace with actual images
-const galleryImages = [
-  { id: '1', src: '/images/gallery-1.jpg', alt: 'Office Photo 1', category: 'Office' },
-  { id: '2', src: '/images/gallery-2.jpg', alt: 'Office Photo 2', category: 'Office' },
-  { id: '3', src: '/images/gallery-3.jpg', alt: 'Professional Photo 1', category: 'Professional' },
-  { id: '4', src: '/images/gallery-4.jpg', alt: 'Professional Photo 2', category: 'Professional' },
-  { id: '5', src: '/images/gallery-5.jpg', alt: 'Office Photo 3', category: 'Office' },
-  { id: '6', src: '/images/gallery-6.jpg', alt: 'Professional Photo 3', category: 'Professional' },
-];
 
 export default function Gallery() {
   return (
@@ -25,7 +17,11 @@ export default function Gallery() {
         </div>
 
         {/* Gallery Grid */}
-        <GalleryGrid images={galleryImages} />
+        {photos.gallery.length > 0 ? (
+          <GalleryGrid images={photos.gallery} />
+        ) : (
+          <p className="text-center text-gray-600 text-lg">Photos coming soon.</p>
+        )}
 
         {/* Additional Information */}
         <div className="mt-16 bg-gray-50 rounded-lg p-8 text-center">

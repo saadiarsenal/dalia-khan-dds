@@ -38,6 +38,34 @@ npm run build
 
 The static files will be generated in the `out` directory, ready for deployment.
 
+## Contact form setup
+
+The contact form posts to `/api/contact`, handled by the small Worker in `worker/index.ts`. It emails each message to the office through Cloudflare Email Routing, so no third-party form service sees the messages. Protection: same-origin check, hidden honeypot field, server-side Cloudflare Turnstile check, field length limits, plain-text email only.
+
+No email address is stored in this repository (it is public). Setup, once:
+
+1. **Domain on Cloudflare**: the site's domain must use Cloudflare DNS, with **Email Routing** turned on (Cloudflare dashboard → your domain → Email → Email Routing).
+2. **Verify the office inbox** under Email Routing → Destination addresses.
+3. **Create a Turnstile widget** (dashboard → Turnstile → Add widget) for the site's hostname. You get a public *site key* and a *secret key*.
+4. **Set the Worker secrets**:
+   ```bash
+   npx wrangler secret put TURNSTILE_SECRET_KEY   # Turnstile secret key
+   npx wrangler secret put CONTACT_TO             # the verified office inbox
+   npx wrangler secret put CONTACT_FROM           # a sender on your domain, e.g. website@yourdomain.com
+   ```
+5. **Build with the site key** (it is public, so it is safe in the build environment):
+   ```bash
+   NEXT_PUBLIC_TURNSTILE_SITE_KEY=<site key> npm run deploy
+   ```
+   Without this variable the form shows "not available yet" instead of accepting unprotected messages.
+6. **Rate limit (recommended)**: dashboard → your domain → Security → WAF → Rate limiting rules. Add a rule for URI path `/api/contact`, for example 5 requests per 10 seconds per IP, action Block.
+
+For local testing, Cloudflare's [Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) always pass: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`. Run `npm run build` and then `npx wrangler dev` so `/api/contact` is available (`npm run dev` serves pages only).
+
+## Adding Dr. Khan's photos
+
+Put the image files in `public/images/` and list them in `photos` in `lib/data.ts`. The headshot appears on the home and About pages. Gallery photos switch on the Gallery page and its menu link. Until then those spots are hidden.
+
 ## Deployment to Cloudflare Pages
 
 ### Initial Setup
