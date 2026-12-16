@@ -1,5 +1,14 @@
 import GalleryGrid from '@/components/GalleryGrid';
 import { photos } from '@/lib/data';
+import { pageMeta, hasGallery } from '@/lib/site';
+
+export const metadata = pageMeta({
+  path: '/gallery/',
+  title: 'Photos',
+  description:
+    "Photos of Dalia Khan, DDS, a general dentist in Bayonne, New Jersey.",
+  index: hasGallery,
+});
 
 
 export default function Gallery() {
@@ -12,7 +21,7 @@ export default function Gallery() {
             Gallery
           </h1>
           <p className="text-2xl text-gray-600">
-            Our Office and Professional Photos
+            Photos
           </p>
         </div>
 
@@ -26,12 +35,11 @@ export default function Gallery() {
         {/* Additional Information */}
         <div className="mt-16 bg-gray-50 rounded-lg p-8 text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Visit Our Office
+            Come Say Hello
           </h2>
           <p className="text-gray-700 leading-relaxed max-w-3xl mx-auto">
-            Our modern, welcoming office is designed with your comfort in mind. We use advanced 
-            technology and maintain a clean, professional environment to ensure the best possible 
-            experience for our patients.
+            Photos are nice, but the best way to see if I&apos;m the right dentist for you is to
+            meet. Send me a message and we&apos;ll find a time.
           </p>
         </div>
       </div>

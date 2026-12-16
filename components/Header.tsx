@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { photos } from '@/lib/data';
+import { hasGallery, hasTestimonials } from '@/lib/site';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,9 +12,9 @@ export default function Header() {
     { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
     { href: '/education', label: 'Education' },
-    // Gallery stays out of the menu until Dr. Khan's photos are added.
-    ...(photos.gallery.length > 0 ? [{ href: '/gallery', label: 'Gallery' }] : []),
-    { href: '/testimonials', label: 'Testimonials' },
+    // Gallery and Testimonials stay out of the menu until they have real content.
+    ...(hasGallery ? [{ href: '/gallery', label: 'Gallery' }] : []),
+    ...(hasTestimonials ? [{ href: '/testimonials', label: 'Testimonials' }] : []),
     { href: '/contact', label: 'Contact' },
   ];
 
