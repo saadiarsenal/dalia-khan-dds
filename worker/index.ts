@@ -181,7 +181,10 @@ export function validateSubmission(
 }
 
 async function verifyTurnstile(token: string, ip: string, secret: string): Promise<boolean> {
-  if (!token || !secret) return false;
+  if (!token || !secret) {
+    console.error('Turnstile skipped', { hasToken: !!token, hasSecret: !!secret });
+    return false;
+  }
   const form = new FormData();
   form.append('secret', secret);
   form.append('response', token);
@@ -191,7 +194,19 @@ async function verifyTurnstile(token: string, ip: string, secret: string): Promi
       method: 'POST',
       body: form,
     });
-    const outcome = (await res.json()) as { success?: boolean };
+    const outcome = (await res.json()) as {
+      success?: boolean;
+      hostname?: string;
+      'error-codes'?: string[];
+    };
+    if (outcome.success !== true) {
+      console.error('Turnstile rejected', {
+        errors: outcome['error-codes'],
+        hostname: outcome.hostname,
+        hasSecret: secret.length > 0,
+        secretLength: secret.length,
+      });
+    }
     return outcome.success === true;
   } catch (err) {
     console.error('Turnstile verification failed', err);
