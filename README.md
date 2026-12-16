@@ -50,12 +50,13 @@ Without it, a production build stops with an error rather than publish a sitemap
 
 - Each page sets its own title, description and canonical URL with `pageMeta()` from `lib/site.ts`. The layout adds " | Dalia Khan, DDS" to every title.
 - `app/sitemap.ts` builds `/sitemap.xml`. `app/robots.ts` builds `/robots.txt`, which points to the sitemap.
-- The Gallery and Testimonials pages stay out of the menu and the sitemap, and are marked `noindex`, until they have content.
+- The Gallery and Testimonials pages stay out of the menu and the sitemap, and are marked `noindex`, until they have content (for Testimonials, a quote or the Google reviews link).
 - If Cloudflare's **managed robots.txt** is on (dashboard → your domain → Security → Settings, or AI Crawl Control), Cloudflare adds its own lines to the site's `robots.txt`. Turn it off if you want only the site's own file served. Then submit `https://<your domain>/sitemap.xml` in Google Search Console.
 
 ## Testimonials
 
-Only real patient reviews go in `testimonials` in `lib/data.ts`, each with where it came from (`source`) and the patient's written permission to publish it kept on file. New Jersey's dental advertising rules (N.J.A.C. 13:30-6.2) treat invented or unattributable testimonials as misleading. While the list is empty the Testimonials page is hidden from the menu, footer and sitemap.
+Only real patient reviews go in `testimonials` in `lib/data.ts`, each with where it came from (`source`) and the patient's written permission to publish it kept on file. New Jersey's dental advertising rules (N.J.A.C. 13:30-6.2) treat invented or unattributable testimonials as misleading. 
+The Testimonials page also has a "Hear it from other people" button linking to the practice's Google Maps listing (`googleReviewsUrl` in `lib/data.ts`). It links instead of copying the reviews, because those reviews cover every dentist at the practice and Google's terms don't allow saving review text. If both the quotes and the link are empty, the page is hidden from the menu, footer and sitemap.
 
 ## Contact form setup
 

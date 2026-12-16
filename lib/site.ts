@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { photos, testimonials } from '@/lib/data';
+import { photos, testimonials, googleReviewsUrl } from '@/lib/data';
 
 // The site's public address, e.g. https://www.example.com (no trailing slash).
 // Search engines need full URLs in the sitemap, robots.txt and canonical links,
@@ -15,7 +15,8 @@ export const siteUrl = envUrl || 'http://localhost:3000';
 export const siteName = 'Dalia Khan, DDS';
 
 // Pages that are only worth showing (and indexing) once they have real content.
-export const hasTestimonials = testimonials.length > 0;
+// The Testimonials page has content once it has a quote or the Google link.
+export const hasTestimonials = testimonials.length > 0 || googleReviewsUrl !== null;
 export const hasGallery = photos.gallery.length > 0;
 
 interface PageMetaInput {

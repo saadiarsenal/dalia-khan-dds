@@ -52,6 +52,11 @@ export const services: Service[] = [
 
 export const testimonials: Testimonial[] = [];
 
+// Google Maps listing for the practice where Dr. Khan works (Bayonne Dental
+// Associates). Its reviews cover every dentist there, so the site links to it
+// rather than quoting from it. Set to null to remove the button.
+export const googleReviewsUrl: string | null = "https://maps.google.com/?cid=13674834832148845850";
+
 export const education: Education[] = [
   {
     id: "nyu-dental",
