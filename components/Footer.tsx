@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { contactInfo } from '@/lib/data';
+import { hasTestimonials } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -10,10 +11,10 @@ export default function Footer() {
           <div>
             <h3 className="text-xl font-bold mb-4">Dalia Khan, DDS</h3>
             <p className="text-gray-300 mb-4">
-              Professional Dental Care in Bayonne, New Jersey
+              General Dentist in Bayonne, New Jersey
             </p>
             <p className="text-gray-400 text-sm">
-              Providing world-class patient care with a focus on advanced technology and a welcoming environment.
+              Clear explanations, gentle care, and a treatment plan built around you.
             </p>
           </div>
 
@@ -36,11 +37,13 @@ export default function Footer() {
                   Education
                 </Link>
               </li>
-              <li>
-                <Link href="/testimonials" className="text-gray-300 hover:text-white transition-colors">
-                  Testimonials
-                </Link>
-              </li>
+              {hasTestimonials && (
+                <li>
+                  <Link href="/testimonials" className="text-gray-300 hover:text-white transition-colors">
+                    Testimonials
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/contact" className="text-gray-300 hover:text-white transition-colors">
                   Contact
@@ -51,7 +54,7 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div>
-            <h3 className="text-xl font-bold mb-4">Contact Us</h3>
+            <h3 className="text-xl font-bold mb-4">Contact</h3>
             <div className="space-y-2 text-gray-300">
               <p>{contactInfo.location}</p>
               <p>

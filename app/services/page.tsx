@@ -1,5 +1,14 @@
 import { services } from '@/lib/data';
 import ServiceCard from '@/components/ServiceCard';
+import { pageMeta } from '@/lib/site';
+
+export const metadata = pageMeta({
+  path: '/services/',
+  title: 'Dental Services in Bayonne, NJ',
+  description:
+    "General dentistry, orthodontics and dental implant restorations from Dalia Khan, DDS, a general dentist in Bayonne, New Jersey.",
+});
+
 
 export default function Services() {
   return (
@@ -8,10 +17,10 @@ export default function Services() {
         {/* Header Section */}
         <div className="text-center mb-16">
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
-            Our Services
+            Services
           </h1>
           <p className="text-2xl text-gray-600">
-            Services provided by Dalia Khan, DDS, General Dentist
+            The care I provide as a general dentist
           </p>
         </div>
 
@@ -25,12 +34,12 @@ export default function Services() {
         {/* Additional Information */}
         <div className="bg-blue-50 rounded-lg p-8 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            At the Dentist
+            Not Sure What You Need?
           </h2>
           <p className="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
-            We offer comprehensive dental care services tailored to enhance your oral health and smile. 
-            Our experienced team provides compassionate and reliable care to ensure your comfort and confidence, 
-            prioritizing patient well-being and offering personalized treatment plans to meet individual needs.
+            That&apos;s what the first visit is for. I&apos;ll take a careful look, explain what I find in
+            plain language, and go through your options with you, including what can wait and what
+            shouldn&apos;t.
           </p>
         </div>
       </div>

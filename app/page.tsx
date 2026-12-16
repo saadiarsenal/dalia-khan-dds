@@ -2,6 +2,17 @@ import Hero from '@/components/Hero';
 import ServiceCard from '@/components/ServiceCard';
 import { services, aboutContent, benefits } from '@/lib/data';
 import Link from 'next/link';
+import { pageMeta, siteName } from '@/lib/site';
+
+export const metadata = {
+  ...pageMeta({
+    path: '/',
+    title: 'General Dentist in Bayonne, NJ',
+    description:
+      "I'm Dalia Khan, DDS, a general dentist in Bayonne, New Jersey, and an NYU dental school graduate. Checkups, fillings, orthodontics and implant restorations, explained clearly.",
+  }),
+  title: { absolute: `${siteName} | General Dentist in Bayonne, NJ` },
+};
 
 export default function Home() {
   const featuredServices = services.slice(0, 3);
@@ -37,10 +48,10 @@ export default function Home() {
       <section className="py-16 px-4 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Our Services
+            How I Can Help
           </h2>
           <p className="text-xl text-gray-600 mb-12 text-center">
-            Discover Our Dental Services
+            The care I provide
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {featuredServices.map((service) => (
@@ -62,16 +73,14 @@ export default function Home() {
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Benefits
+            My Approach
           </h2>
           <p className="text-xl text-gray-600 mb-12 text-center">
-            Why Choose Dalia Khan, DDS
+            What to expect when you see me
           </p>
           <p className="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto mb-12 text-center">
-            At Dalia Khan, DDS, we prioritize patient well-being and offer personalized treatment 
-            plans to meet individual needs. Our team is dedicated to ensuring the best possible 
-            outcomes for our patients through expertise and commitment, providing reliable and 
-            compassionate support.
+            I&apos;d rather spend an extra few minutes answering your questions than have you leave
+            unsure about your own treatment. Here&apos;s how I try to make every visit work for you.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {benefits.map((benefit) => (

@@ -5,11 +5,16 @@ export interface Service {
   icon?: string;
 }
 
+// Only real patient reviews belong here, each with the patient's written
+// permission to publish it. NJ advertising rules (N.J.A.C. 13:30-6.2) treat a
+// made-up or unattributable testimonial as misleading. While this list is
+// empty, the Testimonials page drops out of the menu, footer and sitemap.
 export interface Testimonial {
   id: string;
-  name: string;
-  text: string;
-  rating: number;
+  name: string; // as the patient agreed to be named, e.g. "Maria G."
+  text: string; // the patient's words, unedited
+  source: string; // where it came from, e.g. "Google review, March 2026"
+  permissionOnFile: true; // written consent to publish is kept on file
 }
 
 export interface Education {
@@ -31,40 +36,21 @@ export const services: Service[] = [
   {
     id: "general-dentistry",
     title: "General Dentistry",
-    description: "Maintaining Oral Health",
+    description: "Checkups, cleanings and fillings that keep your teeth and gums healthy, and catch small problems before they become big ones.",
   },
   {
     id: "orthodontics",
     title: "Orthodontics",
-    description: "Achieving Your Perfect Smile",
+    description: "Straightening teeth and correcting your bite, one of my main areas of interest. I'll talk you through the options that fit your teeth and your goals.",
   },
   {
     id: "dental-implants",
     title: "Dental Implants",
-    description: "Restorative Procedures",
+    description: "Replacing missing teeth with implant-supported restorations, so you can eat, speak and smile with confidence again.",
   },
 ];
 
-export const testimonials: Testimonial[] = [
-  {
-    id: "1",
-    name: "Lucas H.",
-    text: "Dr. Khan and her team made me feel comfortable and cared for from the moment I walked in. She explained everything clearly and performed the procedure with expertise. I'm delighted with the results and will continue to trust Dr. Khan for all my dental needs!",
-    rating: 5,
-  },
-  {
-    id: "2",
-    name: "Eva S.",
-    text: "Dr. Khan and her team are truly exceptional! My family's visits to the dentist have become easy and enjoyable, thanks to the care provided by Dr. Khan and her team. They go above and beyond to ensure our comfort and provide top-notch care. I've never felt more confident in my smile—thank you, Dr. Khan!",
-    rating: 5,
-  },
-  {
-    id: "3",
-    name: "Oliver L.",
-    text: "Dr. Khan is extremely knowledgeable and gentle, and her entire team is friendly and kind. They even helped me understand my insurance benefits, which was such a relief. I highly recommend them to anyone seeking exceptional dental care!",
-    rating: 5,
-  },
-];
+export const testimonials: Testimonial[] = [];
 
 export const education: Education[] = [
   {
@@ -85,8 +71,8 @@ export const certifications: Certification[] = [
 
 export const aboutContent = {
   title: "About Dalia Khan, DDS",
-  subtitle: "Passionate about Dental Excellence",
-  description: "At Dalia Khan, DDS, we are dedicated to delivering exceptional dental care services tailored to enhance your oral health and smile. Our experienced team provides compassionate and reliable care to ensure your comfort and confidence, prioritizing patient well-being and offering personalized treatment plans to meet individual needs.",
+  subtitle: "A general dentist who takes the time to explain",
+  description: "I'm Dalia Khan, a general dentist and a graduate of NYU's dental school. I work as an associate dentist in Bayonne, New Jersey. My goal at every visit is simple: that you understand what's going on in your mouth, know your options, and feel comfortable in the chair. I'm especially interested in advanced dental procedures and orthodontics.",
   location: "Bayonne, New Jersey",
   role: "Associate General Dentist",
   // New Jersey rules (N.J.A.C. 13:30-6.2) bar a general dentist without a
@@ -99,17 +85,17 @@ export const benefits = [
   {
     id: "compassionate-care",
     title: "Compassionate Care",
-    description: "Our dedicated team provides compassionate support and assistance, ensuring you receive the care and attention you deserve. We focus on building strong relationships with our patients to promote trust and well-being.",
+    description: "Dental visits make a lot of people nervous. I go at your pace, tell you what I'm doing before I do it, and stop whenever you need a break.",
   },
   {
-    id: "experienced-team",
-    title: "Experienced Team",
-    description: "Our experienced team of dentists and hygienists delivers high-quality dental care services to meet your oral health and cosmetic goals. We are committed to providing a personalized approach to dental care, tailoring our services to your unique needs and preferences.",
+    id: "clear-explanations",
+    title: "Clear Explanations",
+    description: "Before any treatment, I explain what I see, what I recommend and why, and what your alternatives are, so the decision is yours and you can make it with confidence.",
   },
   {
     id: "personalized-approach",
     title: "Personalized Approach",
-    description: "We believe in a personalized approach to dental care, empowering you to achieve a healthy and beautiful smile with the support and expertise you need.",
+    description: "No two patients have the same teeth, history or goals. I build each treatment plan around yours, not around a template.",
   },
 ];
 

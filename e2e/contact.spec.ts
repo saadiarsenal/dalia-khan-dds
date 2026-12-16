@@ -46,7 +46,7 @@ test.describe('sending a message', () => {
       })
       .toBe(true);
     // The section heading stays visible above the card.
-    await expect(page.getByRole('heading', { name: 'Send Us a Message' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Send a Message' })).toBeInViewport();
   });
 
   test('shows "Sending..." and blocks double sends while the request is in flight', async ({ page, backend }) => {

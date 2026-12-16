@@ -38,6 +38,25 @@ npm run build
 
 The static files will be generated in the `out` directory, ready for deployment.
 
+`npm run build` needs the site's public address, because the sitemap, `robots.txt` and each page's canonical link use full URLs:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com npm run build
+```
+
+Without it, a production build stops with an error rather than publish a sitemap that points at the wrong address. Set the same variable in the Cloudflare build settings. `npm run dev` and the tests don't need it.
+
+## Search engines
+
+- Each page sets its own title, description and canonical URL with `pageMeta()` from `lib/site.ts`. The layout adds " | Dalia Khan, DDS" to every title.
+- `app/sitemap.ts` builds `/sitemap.xml`. `app/robots.ts` builds `/robots.txt`, which points to the sitemap.
+- The Gallery and Testimonials pages stay out of the menu and the sitemap, and are marked `noindex`, until they have content.
+- If Cloudflare's **managed robots.txt** is on (dashboard → your domain → Security → Settings, or AI Crawl Control), Cloudflare adds its own lines to the site's `robots.txt`. Turn it off if you want only the site's own file served. Then submit `https://<your domain>/sitemap.xml` in Google Search Console.
+
+## Testimonials
+
+Only real patient reviews go in `testimonials` in `lib/data.ts`, each with where it came from (`source`) and the patient's written permission to publish it kept on file. New Jersey's dental advertising rules (N.J.A.C. 13:30-6.2) treat invented or unattributable testimonials as misleading. While the list is empty the Testimonials page is hidden from the menu, footer and sitemap.
+
 ## Contact form setup
 
 The contact form posts to `/api/contact`, handled by the small Worker in `worker/index.ts`. It emails each message to the office through Cloudflare Email Routing, so no third-party form service sees the messages. Protection: same-origin check, hidden honeypot field, server-side Cloudflare Turnstile check, field length limits, plain-text email only.

@@ -14,17 +14,16 @@ export default function Hero() {
               General Dentist · Bayonne, New Jersey
             </p>
             <p className="text-gray-600 mb-8 leading-relaxed">
-              Welcome to the professional portfolio website for Dalia Khan, a graduate of NYU Dental School. 
-              Working as an associate general dentist in Bayonne, New Jersey, Dalia Khan offers world-class 
-              patient care, with a special interest in advanced dental procedures and orthodontics. 
-              With a focus on advanced technology and a welcoming environment, Dalia Khan provides a unique 
-              and personalized experience for every patient.
+              Hi, I&apos;m Dalia Khan. I&apos;m a general dentist and a graduate of NYU&apos;s dental
+              school, working as an associate dentist in Bayonne, New Jersey. I care about two things
+              at every visit: that you&apos;re comfortable, and that you understand your options. I have
+              a special interest in advanced dental procedures and orthodontics.
             </p>
             <Link
               href="/contact"
               className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
-              Contact Dalia Khan
+              Get in touch
             </Link>
           </div>
           {photos.headshot && (

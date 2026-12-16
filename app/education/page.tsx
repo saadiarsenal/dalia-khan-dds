@@ -1,4 +1,13 @@
 import { education, certifications } from '@/lib/data';
+import { pageMeta } from '@/lib/site';
+
+export const metadata = pageMeta({
+  path: '/education/',
+  title: 'Education and Credentials',
+  description:
+    "Dalia Khan, DDS, earned her Doctor of Dental Surgery degree at NYU's dental school. Her education and professional credentials.",
+});
+
 
 export default function Education() {
   return (
@@ -61,9 +70,8 @@ export default function Education() {
         <section className="bg-blue-50 rounded-lg p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Professional Commitment</h2>
           <p className="text-gray-700 leading-relaxed">
-            Dr. Dalia Khan is committed to continuing education and staying current with the latest 
-            advancements in dental care. With a focus on advanced technology and evidence-based 
-            practices, she ensures that patients receive the highest quality of care.
+            Dental school was the start, not the finish. I keep learning through continuing
+            education so that the care I give you reflects current, evidence-based practice.
           </p>
         </section>
       </div>

@@ -1,4 +1,13 @@
 import { aboutContent, benefits, photos } from '@/lib/data';
+import { pageMeta } from '@/lib/site';
+
+export const metadata = pageMeta({
+  path: '/about/',
+  title: 'About Dr. Dalia Khan',
+  description:
+    "Dalia Khan, DDS, is a general dentist in Bayonne, New Jersey, and an NYU dental school graduate, with a special interest in advanced dental procedures and orthodontics.",
+});
+
 
 export default function About() {
   return (
@@ -53,7 +62,7 @@ export default function About() {
         {/* Benefits Section */}
         <div className="bg-gray-50 rounded-lg p-8 mb-16">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            Our Approach
+            My Approach
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {benefits.map((benefit) => (
@@ -68,16 +77,15 @@ export default function About() {
         {/* Additional Content */}
         <div className="prose max-w-none">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Commitment to Excellence
+            Why I Do This
           </h2>
           <p className="text-gray-700 text-lg leading-relaxed mb-4">
-            With a focus on advanced technology and a welcoming environment, we provide a unique 
-            and personalized experience for every patient. Our team is dedicated to ensuring the 
-            best possible outcomes through expertise and commitment.
+            Good dentistry is as much about listening as it is about technique. I want you to leave
+            every appointment knowing what was done, why, and what comes next.
           </p>
           <p className="text-gray-700 text-lg leading-relaxed">
-            We believe in building strong relationships with our patients, promoting trust and 
-            well-being through compassionate care and reliable support.
+            The best part of my work is seeing patients over the years: catching problems early,
+            keeping treatment simple, and earning the kind of trust that makes the next visit easier.
           </p>
         </div>
       </div>
