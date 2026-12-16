@@ -44,7 +44,10 @@ export default function ContactForm() {
   const [errorMessage, setErrorMessage] = useState('');
   // Kept separately because the form is cleared on success.
   const [sentTo, setSentTo] = useState({ firstName: '', email: '' });
+  const successCard = useRef<HTMLDivElement>(null);
   const successHeading = useRef<HTMLHeadingElement>(null);
+  const firstField = useRef<HTMLInputElement>(null);
+  const returningToForm = useRef(false);
 
   const widgetContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
@@ -97,9 +100,29 @@ export default function ContactForm() {
     }
   };
 
-  // Move focus to the confirmation so screen reader users hear it.
   useEffect(() => {
-    if (submitStatus === 'success') successHeading.current?.focus();
+    if (submitStatus === 'success') {
+      // The splash is shorter than the form it replaces, so the page can end
+      // up scrolled past it (or with it under the sticky header). Bring it
+      // into view, then move focus so screen reader users hear it.
+      const card = successCard.current;
+      if (card) {
+        // Prefer the section around the form (its heading included), so the
+        // page keeps its layout instead of starting halfway down a column.
+        const target = card.closest<HTMLElement>('[data-scroll-anchor]') ?? card;
+        const { top } = target.getBoundingClientRect();
+        const { bottom } = card.getBoundingClientRect();
+        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+        if (top < headerHeight || bottom > window.innerHeight) {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+      successHeading.current?.focus({ preventScroll: true });
+    } else if (submitStatus === 'idle' && returningToForm.current) {
+      returningToForm.current = false;
+      firstField.current?.focus();
+    }
   }, [submitStatus]);
 
   if (!TURNSTILE_SITE_KEY) {
@@ -113,8 +136,9 @@ export default function ContactForm() {
   if (submitStatus === 'success') {
     return (
       <div
+        ref={successCard}
         role="status"
-        className="splash-card relative overflow-hidden rounded-2xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-emerald-50 px-6 py-12 text-center shadow-lg sm:px-10"
+        className="splash-card scroll-mt-24 relative overflow-hidden rounded-2xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-emerald-50 px-6 py-12 text-center shadow-lg sm:px-10"
       >
         <div aria-hidden="true" className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-primary-100/60 blur-2xl" />
         <div aria-hidden="true" className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-emerald-100/70 blur-2xl" />
@@ -153,7 +177,10 @@ export default function ContactForm() {
             </Link>
             <button
               type="button"
-              onClick={() => setSubmitStatus('idle')}
+              onClick={() => {
+                returningToForm.current = true;
+                setSubmitStatus('idle');
+              }}
               className="rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition-colors hover:bg-gray-50"
             >
               Send another message
@@ -180,6 +207,7 @@ export default function ContactForm() {
           <input
             type="text"
             id="firstName"
+            ref={firstField}
             name="firstName"
             required
             maxLength={60}
