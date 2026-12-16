@@ -14,3 +14,6 @@ binding = "ASSETS"
 # address is published in this public repository. See README.
 [[send_email]]
 name = "CONTACT_EMAIL"
+
+[observability]
+enabled = true
